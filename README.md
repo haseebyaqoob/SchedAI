@@ -1,90 +1,85 @@
-# SchedAI - AI-Powered Meeting Scheduler
+# SchedAI
 
-Hey there! Welcome to SchedAI, an intelligent meeting scheduling platform that uses AI to optimize your calendar, transcribe meetings, and make your life a whole lot easier.
+**AI-powered meeting scheduling.** SchedAI helps you manage your calendar, optimizes your schedule, transcribes meetings live, and turns them into summaries and action items.
 
-## What We Built
+[Features](#features) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Known Limitations](#known-limitations) · [The Journey](#the-journey) · [Contributing](#contributing)
 
-SchedAI is a full-stack application that helps you manage meetings with some pretty cool AI features:
-- **Smart Calendar Management** - Book, reschedule, and manage appointments with ease
-- **AI-Powered Optimization** - Let AI reorganize your schedule for maximum efficiency
-- **Live Meeting Transcription** - Real-time transcription during meetings using Web Speech API
-- **AI Debrief** - Get automatic summaries, action items, and follow-up suggestions after meetings
-- **Public Booking Pages** - Share your availability with guests who can book time with you
-- **Waitlist Management** - Handle appointment requests when you're fully booked
-- **n8n Workflow Integration** - Automated workflows for notifications and calendar syncing
+---
 
-## The Journey (And The Struggles)
+## Features
 
-Okay, so let me be real with you about how this project went down. We had some pretty ambitious plans at the start, and while we got a lot done, there were definitely some bumps along the way.
+### Calendar Management
+- View your schedule in a weekly format
+- Click any time slot to create an appointment
+- Book, reschedule, and manage appointments
+- Seed demo data to try out the app
+- Drag-and-drop rescheduling *(coming soon)*
 
-### The Frontend Saga
+### AI Optimization
+- Click **Optimize Schedule** to let AI reorganize your meetings
+- Takes meeting priorities, travel time, and your preferences into account
+- Preview changes before applying them
+- Get email notifications when your schedule is updated
 
-We actually built **three different frontends** for this project.
+### Meeting Room
+- Live transcription during meetings, powered by the Web Speech API
+- Transcripts are saved automatically
+- AI debriefs with summaries, action items, and follow-up suggestions
 
-1. **Angular** - This was our initial plan. We were excited to try Angular since none of us had really worked with it before. But here's the thing - when you're on a tight deadline and learning a completely new framework, things get messy fast. After spending way too much time fighting with Angular's learning curve, we made the tough call to pivot.
+### Public Booking
+- Share a booking link with guests
+- Guests see your availability and book open time slots
+- Automatic conflict detection
+- Waitlist for when you're fully booked
 
-2. **Vanilla JavaScript (HTML)** - We built a pure HTML/CSS/JS version (you can find it in `schedai.html`). It works, it's functional, but let's be honest - maintaining a large vanilla JS app is not fun. No TypeScript safety, no component architecture, just a lot of DOM manipulation.
+### Settings
+- Manage availability rules
+- Set working hours and break times
+- Customize your booking page
+- Invite team members to your workspace
 
-3. **React** - This is what we ended up going with for the main frontend (in the `schedai-frontend` folder). We're most comfortable with React, and it gave us the TypeScript safety and component structure we needed to move fast without breaking things. This is the version we'd recommend using.
+### n8n Workflow Automation
+- Email notifications when appointments are booked, rescheduled, or cancelled
+- Synchronization with external calendar systems
+- Custom webhooks triggered by appointment events
+- Multi-step workflows for appointment management
 
-So yeah, if you're wondering why there are multiple frontend implementations floating around in this repo, now you know. We learned a lot about knowing when to stick with what you know versus trying something new under time pressure.
-
-### The n8n Integration Success
-
-We successfully integrated **n8n** for workflow automation! This was one of our stretch goals, and we're proud to have pulled it off. The n8n integration handles:
-
-- **Automated Email Notifications** - Real email alerts when appointments are booked, rescheduled, or cancelled
-- **Calendar Syncing** - Automatic synchronization with external calendar systems
-- **Webhook Triggers** - Custom webhooks fire when appointment events occur
-- **Workflow Orchestration** - Complex multi-step workflows for appointment management
-
-The n8n blueprint is located in `SchedAI_BE/app/blueprints/n8n.py`, which provides endpoints for triggering workflows and managing automation rules. While we initially thought we wouldn't have time for this feature, we managed to implement a solid foundation that can be extended with custom workflows.
-
-### Other Challenges We Faced
-
-- **Calendar Timezone Hell** - Dealing with UTC conversions, making sure appointments display correctly across timezones, and handling edge cases around daylight saving time was... fun. Not really, but we got through it.
-
-- **AI API Inconsistencies** - We're using both Anthropic's Claude API. It has own quirks, rate limits, and response formats. 
-
-- **Frontend-Backend Sync** - We had a bunch of endpoint mismatches where the frontend expected camelCase but the backend returned snake_case (or vice versa). We ended up making the backend return both formats just to keep things working smoothly.
-
-- **Web Speech API Limitations** - The live transcription feature only works in Chrome-based browsers because that's where the Web Speech API is most reliable. Not ideal, but it's a browser limitation we had to work with.
+The endpoints for triggering workflows and managing automation rules live in `SchedAI_BE/app/blueprints/n8n.py`. This is a foundation you can extend with your own workflows, and it requires a separate n8n instance.
 
 ## Tech Stack
 
-**Backend:**
-- Flask (Python web framework)
-- PostgreSQL (via Supabase)
-- SQLAlchemy (ORM)
-- JWT Authentication
-- Anthropic Claude API (for AI features)
-- Google Gemini API (for optimization)
-- n8n (workflow automation)
-
-**Frontend (React):**
-- React 18 with TypeScript
-- Vite (build tool)
-- TailwindCSS (styling)
-- date-fns (date handling)
-- Lucide React (icons)
-- Web Speech API (transcription)
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite, TailwindCSS, date-fns, Lucide React |
+| **Backend** | Flask (Python), SQLAlchemy, JWT authentication |
+| **Database** | PostgreSQL (via Supabase) |
+| **AI** | Anthropic Claude API (AI features), Google Gemini API (optimization) |
+| **Transcription** | Web Speech API |
+| **Automation** | n8n |
 
 ## Getting Started
 
-### Backend Setup
+### Prerequisites
 
-1. Navigate to the backend folder:
+- Python and pip
+- Node.js and npm
+- A PostgreSQL database (we use Supabase)
+- API keys for Anthropic Claude and Google Gemini
+- An n8n instance, for workflow automation
+- Chrome or Edge, for live transcription
+
+### 1. Backend
+
+From the repository root:
+
 ```bash
 cd SchedAI_BE
-```
-
-2. Install dependencies:
-```bash
 pip install -r requirements.txt
 ```
 
-3. Set up your `.env` file with:
-```
+Create a `.env` file with the following:
+
+```env
 DATABASE_URL=your_postgresql_url
 JWT_SECRET=your_jwt_secret
 SECRET_KEY=your_flask_secret
@@ -92,95 +87,92 @@ ANTHROPIC_API_KEY=your_anthropic_key
 GEMINI_API_KEY=your_gemini_key
 ```
 
-4. Run the Flask app:
+Start the server:
+
 ```bash
 python run.py
 ```
 
-The backend will start on `http://localhost:5000`
+The backend runs at `http://localhost:5000`.
 
-### Frontend Setup (React)
+### 2. Frontend
 
-1. Navigate to the frontend folder:
+In a second terminal, from the repository root:
+
 ```bash
 cd schedai-frontend
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Start the development server:
-```bash
 npm run dev
 ```
 
-The frontend will start on `http://localhost:5173`
+The frontend runs at `http://localhost:5173`.
 
-## Features Breakdown
+## Project Structure
 
-### Calendar Management
-- View your schedule in a weekly format
-- Click any time slot to create a new appointment
-- Drag and drop to reschedule (coming soon)
-- Seed demo data to test the app
+The main parts of the repository:
 
-### AI Optimization
-- Click "Optimize Schedule" to let AI reorganize your meetings
-- AI considers meeting priorities, travel time, and your preferences
-- Preview changes before applying them
-- Get email notifications when schedules are updated
+```text
+.
+├── SchedAI_BE/              # Flask backend
+│   ├── app/blueprints/
+│   │   └── n8n.py           # n8n workflow endpoints
+│   ├── requirements.txt
+│   └── run.py               # Backend entry point
+├── schedai-frontend/        # React frontend (recommended)
+└── schedai.html             # Vanilla HTML/CSS/JS version
+```
 
-### Meeting Room
-- Start a meeting and get live transcription
-- Transcripts are saved automatically
-- Generate AI debriefs with action items and summaries
+## Known Limitations
 
-### Public Booking
-- Share your booking link with guests
-- They can see your availability and book time slots
-- Waitlist option when you're fully booked
-- Automatic conflict detection
+| Area | Limitation |
+|---|---|
+| Google OAuth | The button is UI-only and not functional yet |
+| Live transcription | Works only in Chrome and Edge |
+| Demo data | The calendar starts from March 1, 2026 |
+| n8n workflows | Require a separately configured n8n instance |
 
-### Settings
-- Manage your availability rules
-- Set working hours and break times
-- Customize your booking page
-- Invite team members to your workspace
+## The Journey
 
-## Known Issues & Limitations
+We started with ambitious plans. We got a lot done, with some bumps along the way.
 
-- Google OAuth button is UI-only (not functional yet)
-- Live transcription only works in Chrome/Edge browsers
-- Calendar starts from March 1, 2026 (demo data)
-- n8n workflows require separate n8n instance setup
+### Three frontends, one winner
 
-## What We'd Do Differently
+1. **Angular** was the original plan. None of us had really used it, and learning a new framework on a tight deadline got messy fast, so we pivoted.
+2. **Vanilla HTML/CSS/JS** (`schedai.html`) works, but a large app with no type safety, no component architecture, and lots of DOM manipulation is no fun to maintain.
+3. **React** (`schedai-frontend/`) is what we settled on. We know it best, and TypeScript and components let us move fast without breaking things. **Use this one.**
 
-If we had more time (and less stress), here's what we'd change:
+### The stretch goal we pulled off
 
-1. **Stick with one frontend from the start** - The Angular experiment cost us valuable time
-2. **Expand n8n workflows** - Add more pre-built workflow templates
-3. **Implement Google OAuth fully** - Complete the OAuth integration for seamless login
-4. **Enhanced Google Calendar sync** - Deeper two-way sync with conflict resolution
-5. **Better mobile responsiveness** - The UI works on mobile but could be smoother
-6. **Add comprehensive testing** - We have some tests but not nearly enough
+We didn't think we'd have time for **n8n integration**, but we shipped a solid foundation for notifications, calendar syncing, and workflow automation.
 
+### Other battles
 
+- **Timezones:** UTC conversions, cross-timezone display, and daylight saving edge cases.
+- **AI APIs:** Working with both Claude and Gemini meant handling quirks, rate limits, and response formats.
+- **camelCase vs. snake_case:** Frontend and backend endpoint mismatches led us to have the backend return both formats.
+- **Browser support:** The Web Speech API is most reliable in Chrome-based browsers, which limits where transcription works.
 
-We learned a ton, made a bunch of mistakes, and somehow got it all working in the end. If you're reading this and thinking "wow, they really went through it" - yeah, we did. But that's how you learn, right?
+### What we'd do differently
+
+- Stick with one frontend from the start
+- Add more pre-built n8n workflow templates
+- Fully implement Google OAuth
+- Build deeper two-way Google Calendar sync with conflict resolution
+- Smooth out the mobile experience
+- Write more comprehensive tests
 
 ## Contributing
 
-If you want to improve SchedAI, feel free to fork the repo and submit a PR. We'd especially love help with:
-- Expanding n8n workflow templates
+Fork the repo and submit a pull request. We'd especially love help with:
+
+- Expanding the n8n workflow templates
 - Completing Google OAuth integration
 - Improving the Angular frontend (if you're brave)
 - Adding more AI features
 - Writing tests
 
-## License
-Thanks for checking out SchedAI! We hope you find it useful, and if you run into any issues, feel free to open an issue on GitHub. We'll do our best to help out.
+Run into a problem? Open an issue on GitHub and we'll do our best to help.
 
-Happy scheduling! 📅✨
+---
+
+Thanks for checking out SchedAI. Happy scheduling!
