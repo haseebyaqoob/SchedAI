@@ -167,12 +167,7 @@ If we had more time (and less stress), here's what we'd change:
 5. **Better mobile responsiveness** - The UI works on mobile but could be smoother
 6. **Add comprehensive testing** - We have some tests but not nearly enough
 
-## The Team
 
-This project was built by:
-- **Emaan Arif Khan**
-- **Fatima Azfar**
-- **Saim Saqib Moin**
 
 We learned a ton, made a bunch of mistakes, and somehow got it all working in the end. If you're reading this and thinking "wow, they really went through it" - yeah, we did. But that's how you learn, right?
 
